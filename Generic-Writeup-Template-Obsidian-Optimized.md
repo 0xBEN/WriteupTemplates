@@ -51,7 +51,7 @@ here:
 >    - `uname -a` output
 >    - `cat /etc/os-release` (or similar) output
 >    - Check environment variables:
->       - `env` or `set`
+>       - `printenv` or `set`
 
 > [!tldr]- Current User
 > Document here:
@@ -60,7 +60,7 @@ here:
 >   
 > - *nix
 >     - `id` output
->     - `sudo -l` output
+>     - `sudo -v && sudo -l` output
 
 <br>
 <br>
@@ -431,6 +431,25 @@ here:
 >         - `find / -path /proc -prune -o -path /sys -prune -o -type f -readable ! \( -user "$USER" -o -user root \) 2>/dev/null`
 >         - `find / -path /proc -prune -o -path /sys -prune -o -type f -user "$USER" -exec ls -l {} \; 2>/dev/null`
 >     - Check for configuration files with passwords and other interesting info
+>     - Filter out noise with a targeted `grep` search for keywords
+>     ```bash
+>     grep --exclude-dir=bin \
+>        --exclude-dir=sbin \
+>        --exclude-dir=dev \
+>        --exclude-dir=include \
+>        --exclude-dir=lib \
+>        --exclude-dir=lib64 \
+>        --exclude-dir=libx32 \
+>        --exclude-dir="lost+found" \
+>        --exclude-dir=proc \
+>        --exclude-dir=run \
+>        --exclude-dir=sys \
+>        --exclude-dir=dev \
+>        --ignore-case \
+>        --files-with-matches \
+>        --recursive \
+>        "keyword" / 2>/dev/null
+>     ```
 >     - Check for scripts with external dependencies that can be overwritten or changed
 >     - Use strings on interesting binaries to check for relative binary names and $PATH hijacking
 >     - Some interesting places to check (check for hidden items)
